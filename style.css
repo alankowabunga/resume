@@ -200,6 +200,8 @@ ul{margin:0;padding:0;list-style:none}
 .proj-url{display:block;margin-top:.35rem;font-family:var(--font-mono);font-size:.7rem;color:var(--faint);letter-spacing:.01em;line-height:1.7;overflow-wrap:anywhere}
 .proj--flat{cursor:default}
 .proj--flat:hover{border-color:var(--line);background:none}
+/* Only meaningful on paper: marks the page where a section carries on. */
+.contd{display:none}
 .todo{color:var(--amber);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;border:1px dashed currentColor;border-radius:3px;padding:0 .35rem}
 
 @media (max-width:780px){
@@ -248,23 +250,24 @@ dialog.lb .lb-close{
     max-width:none;width:100%;margin:0;border:0;border-radius:0;box-shadow:none;
     background:#fff;
     grid-template-columns:62mm minmax(0,1fr);
-    /* Three A4 pages: the body runs to two and a half, and a sidebar that stops
-       halfway down the last one leaves an L-shaped hole where the page ends. */
-    min-height:891mm;
+    /* The sidebar must reach the bottom of whatever page the body ends on, or
+       it stops mid-page and leaves an L-shaped hole. Chinese fits two pages;
+       English sets longer and needs a third. */
+    min-height:594mm;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   .side{background:#101b27;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:12mm 7mm}
   .main{padding:12mm 12mm 8mm}
   /* The body has to land in two pages: a third page holding only the last two
      short sections reads as a mistake. Everything below buys back that page. */
-  .sec+.sec{margin-top:1.15rem}
-  .sec-h{margin-bottom:.7rem}
-  .lede{line-height:1.7}
-  .pts li{line-height:1.56}
-  .job-desc{line-height:1.6}
+  .sec+.sec{margin-top:.95rem}
+  .sec-h{margin-bottom:.6rem}
+  .lede{line-height:1.6}
+  .pts li{line-height:1.46}
+  .job-desc{line-height:1.52}
   .figs{margin-top:.9rem}
-  .projects{gap:.55rem}
-  .proj{padding:.65rem .85rem}
+  .projects{gap:.45rem}
+  .proj{padding:.55rem .8rem}
   .proj span.d{line-height:1.58}
   .fig b,.pts li b,.lede b,.job-co,.proj b{color:#111820}
   .job-desc,.pts li,.lede,.job-title,.job-when,.fig span,.industries,.proj span.d{color:#44525f}
@@ -275,6 +278,13 @@ dialog.lb .lb-close{
   .sec--splittable{break-inside:auto}
   /* Padding, not margin: margins collapse away at a forced page break. */
   .sec--page2,.sec--newpage{break-before:page;padding-top:12mm}
+  /* Every page starts 12mm down, so a block that opens one says which section
+     it belongs to instead of landing flush against the paper edge. */
+  .contd{
+    display:block;break-before:page;break-after:avoid;padding-top:12mm;
+    font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+    color:#8695a4;margin-bottom:.55rem;
+  }
   .blk--break{break-before:page;padding-top:12mm}
   .sec-h,.job-row,.job-title{break-after:avoid}
   .figs{grid-template-columns:repeat(3,1fr);gap:.7rem}
@@ -292,7 +302,7 @@ dialog.lb .lb-close{
   .attach{
     break-before:page;
     max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;
-    padding:13mm 12mm;
+    padding:12mm;
   }
   .certs{grid-template-columns:repeat(2,1fr);gap:7mm}
   /* Fixed height, not 4/3: six scans have to fit three rows on one page. */
@@ -318,7 +328,8 @@ html[lang="en"] .lede,html[lang="en"] .pts li,html[lang="en"] .job-desc{max-widt
 @media print{
   /* English sets wider than Chinese at the same size, so it gets its own print scale. */
   html[lang="en"] .lede,html[lang="en"] .pts li,html[lang="en"] .job-desc{max-width:none}
-  html[lang="en"] .sec+.sec{margin-top:.95rem}
+  html[lang="en"] .sheet{min-height:891mm}
+  html[lang="en"] .sec+.sec{margin-top:.85rem}
   html[lang="en"] .lede{font-size:.9rem;line-height:1.6}
   html[lang="en"] .pts li{font-size:.84rem;line-height:1.5}
   html[lang="en"] .job-desc{font-size:.85rem;line-height:1.52}
