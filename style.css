@@ -248,12 +248,24 @@ dialog.lb .lb-close{
     max-width:none;width:100%;margin:0;border:0;border-radius:0;box-shadow:none;
     background:#fff;
     grid-template-columns:62mm minmax(0,1fr);
-    min-height:594mm;
+    /* Three A4 pages: the body runs to two and a half, and a sidebar that stops
+       halfway down the last one leaves an L-shaped hole where the page ends. */
+    min-height:891mm;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
   .side{background:#101b27;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:12mm 7mm}
   .main{padding:12mm 12mm 8mm}
-  .sec+.sec{margin-top:1.75rem}
+  /* The body has to land in two pages: a third page holding only the last two
+     short sections reads as a mistake. Everything below buys back that page. */
+  .sec+.sec{margin-top:1.15rem}
+  .sec-h{margin-bottom:.7rem}
+  .lede{line-height:1.7}
+  .pts li{line-height:1.56}
+  .job-desc{line-height:1.6}
+  .figs{margin-top:.9rem}
+  .projects{gap:.55rem}
+  .proj{padding:.65rem .85rem}
+  .proj span.d{line-height:1.58}
   .fig b,.pts li b,.lede b,.job-co,.proj b{color:#111820}
   .job-desc,.pts li,.lede,.job-title,.job-when,.fig span,.industries,.proj span.d{color:#44525f}
   .sec-h{color:#111820}
@@ -262,7 +274,7 @@ dialog.lb .lb-close{
   .sec,.job,.cert,.proj,.blk{break-inside:avoid}
   .sec--splittable{break-inside:auto}
   /* Padding, not margin: margins collapse away at a forced page break. */
-  .sec--page2{break-before:page;padding-top:12mm}
+  .sec--page2,.sec--newpage{break-before:page;padding-top:12mm}
   .blk--break{break-before:page;padding-top:12mm}
   .sec-h,.job-row,.job-title{break-after:avoid}
   .figs{grid-template-columns:repeat(3,1fr);gap:.7rem}
@@ -270,10 +282,13 @@ dialog.lb .lb-close{
   .fig b{font-size:1rem;white-space:nowrap}
   .fig span{white-space:nowrap}
   .co-logo{width:4.4mm;height:4.4mm;padding:.3mm;box-shadow:0 0 0 .2mm rgba(0,0,0,.14)}
-  .jobs{gap:1.15rem}
+  .jobs{gap:.85rem}
   .proj-out{display:none}
   /* The pending notes are reminders to the author, not resume content. */
   .proj em,.todo{display:none}
+  /* "Click any image to enlarge" does nothing on paper. */
+  .attach-h p{display:none}
+  .attach-h,.sec-h,.attach-h h2{break-after:avoid}
   .attach{
     break-before:page;
     max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;
@@ -303,11 +318,12 @@ html[lang="en"] .lede,html[lang="en"] .pts li,html[lang="en"] .job-desc{max-widt
 @media print{
   /* English sets wider than Chinese at the same size, so it gets its own print scale. */
   html[lang="en"] .lede,html[lang="en"] .pts li,html[lang="en"] .job-desc{max-width:none}
-  html[lang="en"] .sec+.sec{margin-top:1.35rem}
-  html[lang="en"] .lede{font-size:.9rem;line-height:1.72}
-  html[lang="en"] .pts li{font-size:.84rem;line-height:1.62}
-  html[lang="en"] .job-desc{font-size:.85rem;line-height:1.62}
-  html[lang="en"] .jobs{gap:1rem}
+  html[lang="en"] .sec+.sec{margin-top:.95rem}
+  html[lang="en"] .lede{font-size:.9rem;line-height:1.6}
+  html[lang="en"] .pts li{font-size:.84rem;line-height:1.5}
+  html[lang="en"] .job-desc{font-size:.85rem;line-height:1.52}
+  html[lang="en"] .proj span.d{line-height:1.5}
+  html[lang="en"] .jobs{gap:.75rem}
   html[lang="en"] .cert img{height:44mm}
   html[lang="en"] .certs{gap:6mm}
 }
