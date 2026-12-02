@@ -269,6 +269,11 @@ dialog.lb .lb-close{
   .projects{gap:.45rem}
   .proj{padding:.55rem .8rem}
   .proj span.d{line-height:1.58}
+  html[lang="zh-Hant"] .projects{gap:.32rem}
+  html[lang="zh-Hant"] .proj{display:block;padding-block:.39rem}
+  html[lang="zh-Hant"] .proj-ico{display:none}
+  html[lang="zh-Hant"] .proj span.d{display:block;line-height:1.48}
+  html[lang="zh-Hant"] .proj-url{margin-top:.22rem;line-height:1.45}
   .fig b,.pts li b,.lede b,.job-co,.proj b{color:#111820}
   .job-desc,.pts li,.lede,.job-title,.job-when,.fig span,.industries,.proj span.d{color:#44525f}
   .sec-h{color:#111820}
