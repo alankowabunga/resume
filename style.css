@@ -25,6 +25,10 @@
     --line:#242f3a;
     --accent:#5cc3e0;
     --amber:#e8ae55;
+    --side-ui-line:#7892a8;
+    --side-heading:#e0effa;
+    --side-heading-size:.82rem;
+    --side-heading-weight:650;
     color-scheme:dark;
   }
 }
@@ -38,6 +42,10 @@
   --line:#242f3a;
   --accent:#5cc3e0;
   --amber:#e8ae55;
+  --side-ui-line:#7892a8;
+  --side-heading:#e0effa;
+  --side-heading-size:.82rem;
+  --side-heading-weight:650;
   color-scheme:dark;
 }
 
@@ -264,6 +272,8 @@ dialog.lb .lb-close{
      short sections reads as a mistake. Everything below buys back that page. */
   .sec+.sec{margin-top:.95rem}
   .sec-h{margin-bottom:.6rem}
+  .lede,.pts li,.job-desc,.proj span.d{font-size:11pt}
+  .job-when{font-size:10pt}
   .lede{line-height:1.6}
   .pts li{line-height:1.46}
   .job-desc{line-height:1.52}
@@ -271,11 +281,11 @@ dialog.lb .lb-close{
   .projects{gap:.45rem}
   .proj{padding:.55rem .8rem}
   .proj span.d{line-height:1.58}
-  html[lang="zh-Hant"] .projects{gap:.32rem}
-  html[lang="zh-Hant"] .proj{display:block;padding-block:.39rem}
+  html[lang="zh-Hant"] .projects{gap:.26rem}
+  html[lang="zh-Hant"] .proj{display:block;padding-block:.25rem}
   html[lang="zh-Hant"] .proj-ico{display:none}
-  html[lang="zh-Hant"] .proj span.d{display:block;line-height:1.48}
-  html[lang="zh-Hant"] .proj-url{margin-top:.22rem;line-height:1.45}
+  html[lang="zh-Hant"] .proj span.d{display:block;line-height:1.36}
+  html[lang="zh-Hant"] .proj-url{margin-top:.12rem;line-height:1.45}
   .fig b,.pts li b,.lede b,.job-co,.proj b{color:#111820}
   .job-desc,.pts li,.lede,.job-title,.job-when,.fig span,.industries,.proj span.d{color:#44525f}
   .sec-h{color:#111820}
@@ -333,13 +343,11 @@ dialog.lb .lb-close{
 /* ---------- english variant ---------- */
 html[lang="en"] .lede,html[lang="en"] .pts li,html[lang="en"] .job-desc{max-width:66ch}
 @media print{
-  /* English sets wider than Chinese at the same size, so it gets its own print scale. */
+  /* Allow English paragraphs to use the full print column. */
   html[lang="en"] .lede,html[lang="en"] .pts li,html[lang="en"] .job-desc{max-width:none}
   html[lang="en"] .sheet{min-height:891mm}
   html[lang="en"] .sec+.sec{margin-top:.85rem}
-  html[lang="en"] .lede{font-size:.9rem;line-height:1.6}
-  html[lang="en"] .pts li{font-size:.84rem;line-height:1.5}
-  html[lang="en"] .job-desc{font-size:.85rem;line-height:1.52}
+  html[lang="en"] .pts li{line-height:1.5}
   html[lang="en"] .proj span.d{line-height:1.5}
   html[lang="en"] .jobs{gap:.75rem}
   html[lang="en"] .cert img{height:44mm}
@@ -350,4 +358,13 @@ html[lang="en"] .portrait{display:none}
 @media screen{
   .lede,.job-desc,.pts li,.proj span.d{font-size:1rem}
   .blk li,.blk p,.job-title,.job-when{font-size:.875rem}
+  .iconbtn{
+    border-color:var(--side-ui-line,rgba(255,255,255,.18));
+  }
+  .blk-h{
+    color:var(--side-heading,#b2c6d8);
+    border-bottom-color:var(--side-ui-line,rgba(255,255,255,.22));
+    font-size:var(--side-heading-size,.72rem);
+    font-weight:var(--side-heading-weight,500);
+  }
 }
