@@ -143,7 +143,7 @@ ul{margin:0;padding:0;list-style:none}
 .iconbtn:hover{border-color:#8fd3e8;color:#fff;background:rgba(143,211,232,.14)}
 .iconbtn:focus-visible{outline:2px solid #8fd3e8;outline-offset:2px}
 .iconbtn .icon{font-size:.95rem}
-.iconbtn.mail-print{display:none}
+.iconbtn.mail-print,.contact-label{display:none}
 .iconbtn.copied{border-color:#8fd3e8;color:#8fd3e8}
 .iconbtn.copied::after{
   content:attr(data-msg);position:absolute;left:50%;top:calc(100% + .25rem);transform:translateX(-50%);
@@ -324,9 +324,17 @@ dialog.lb .lb-close{
   /* Fixed height, not 4/3: six scans have to fit three rows on one page. */
   .cert img{aspect-ratio:auto;height:50mm}
   .cert-btn,.iconbtn{cursor:default}
+  .links{flex-direction:column;align-items:flex-start;gap:.34rem}
   .iconbtn.mail{display:none}
-  .iconbtn.mail-print{display:inline-grid}
-  .iconbtn{border-color:#7892a8;background:none}
+  .iconbtn,.iconbtn.mail-print{
+    display:flex;align-items:center;gap:.25rem;width:auto;height:auto;
+    max-width:100%;border:0;background:none;font-size:8pt;line-height:1.35;
+  }
+  .iconbtn .icon{
+    width:1.25rem;height:1.25rem;padding:.18rem;
+    border:1px solid #7892a8;border-radius:50%;
+  }
+  .contact-label{display:block;min-width:0;overflow-wrap:anywhere}
   .iconbtn.copied::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
