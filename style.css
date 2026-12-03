@@ -131,8 +131,7 @@ ul{margin:0;padding:0;list-style:none}
 .blk b{color:#fff;font-weight:500}
 .blk em{font-style:normal;color:#8296aa;font-size:.74rem;display:block}
 
-/* Screen: icons only. Print: the address and handles spell out — nobody can
-   contact you from a picture of an envelope. */
+/* Copy the email address on screen and use a mail link in exported PDFs. */
 .links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.1rem}
 .iconbtn{
   position:relative;display:inline-grid;place-items:center;
@@ -144,7 +143,7 @@ ul{margin:0;padding:0;list-style:none}
 .iconbtn:hover{border-color:#8fd3e8;color:#fff;background:rgba(143,211,232,.14)}
 .iconbtn:focus-visible{outline:2px solid #8fd3e8;outline-offset:2px}
 .iconbtn .icon{font-size:.95rem}
-.iconbtn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.iconbtn.mail-print{display:none}
 .iconbtn.copied{border-color:#8fd3e8;color:#8fd3e8}
 .iconbtn.copied::after{
   content:attr(data-msg);position:absolute;left:50%;top:calc(100% + .25rem);transform:translateX(-50%);
@@ -325,13 +324,9 @@ dialog.lb .lb-close{
   /* Fixed height, not 4/3: six scans have to fit three rows on one page. */
   .cert img{aspect-ratio:auto;height:50mm}
   .cert-btn,.iconbtn{cursor:default}
-  .links{flex-direction:column;gap:.34rem}
-  .iconbtn{
-    width:auto;height:auto;display:flex;align-items:center;gap:.42rem;
-    border:0;background:none;color:#cfdbe7;font-size:.66rem;
-  }
-  .iconbtn .icon{font-size:.78rem;color:#8296aa}
-  .iconbtn .lbl{position:static;width:auto;height:auto;clip-path:none;overflow:visible;overflow-wrap:anywhere}
+  .iconbtn.mail{display:none}
+  .iconbtn.mail-print{display:inline-grid}
+  .iconbtn{border-color:#7892a8;background:none}
   .iconbtn.copied::after{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
